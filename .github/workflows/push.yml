@@ -99,6 +99,12 @@ jobs:
             "${headers[@]}" "$api/releases/tags/$TAG")
           case "$status" in
             200)
+              # A release can outlive its deleted tag: accept it only if the
+              # tag is present and points to this run's commit.
+              if [[ "$tag_sha" != "$SHA" ]]; then
+                echo "::error::Release $TAG exists but its tag is missing; expected it at $SHA"
+                exit 1
+              fi
               echo "Release $TAG already exists for $SHA, not creating it again"
               exit 0
               ;;
