@@ -42,8 +42,9 @@ hostNodeSelector: {}
 #     appArmorProfile:
 #       type: Unconfined
 # <component>.securityContext is merged over it for that component's
-# containers; what the chart needs (privileged, for RTPengine and for the
-# P-CSCF with nonlocalBind) is merged over both.
+# containers; what the chart needs (privileged and NET_ADMIN, for RTPengine
+# and for the P-CSCF with nonlocalBind) is merged over both: its capabilities
+# are added to those given here, and allowPrivilegeEscalation is true there.
 securityContext: {}
 
 # The AF of the SD-Core (N5): the P-CSCF asks it for QoS at

@@ -44,7 +44,7 @@ helm install ims ./ims -n ims --create-namespace \
 | `mcc`, `mnc` | PLMN of the IMS domain `ims.mnc<MNC>.mcc<MCC>.3gppnetwork.org`. |
 | `af.host`, `af.port` | Where the P-CSCF finds the AF. Default `af.aether-5gc.svc.cluster.local:7782`. |
 | `nodeSelector`, `hostNodeSelector` | Pin the pods; `hostNodeSelector` is for the P-CSCF and RTPengine, which have to be on the node of `pcscfIp`. |
-| `securityContext`, `<component>.securityContext` | `securityContext` of every container, init containers included; the one of a component (`mysql`, `pyhss`, `icscf`, `provisioning`, ...) is merged over it, and what the chart needs (`privileged`) over both. See below. |
+| `securityContext`, `<component>.securityContext` | `securityContext` of every container, init containers included; the one of a component (`mysql`, `pyhss`, `icscf`, `provisioning`, ...) is merged over it, and what the chart needs (`privileged`, with `allowPrivilegeEscalation: true`, and `NET_ADMIN`, added to the capabilities given) over both. See below. |
 
 See `ims/values.yaml` for the rest.
 
